@@ -368,12 +368,28 @@ export default async function TeacherDashboard() {
         let activeVideoSessionId = null;
 
         async function loadClasses() {
-                </div>
-            `).join('');
+            const listEl = $('#class-list');
+            const selectEl = $('#invite-class-select');
+            const modalSelect = $('#modal-class-select');
+            if (!listEl || !selectEl) return;
+            
+            try {
+                const classes = await getTeacherClasses(user.uid);
+                
+                listEl.innerHTML = classes.map(c => `
+                    <div class="card bg-surface" style="padding: 1rem; border: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between;">
+                        <div>${c.name}</div>
+                        <div style="font-size: 12px; color: var(--color-text-muted);">ID: ${c.id}</div>
+                    </div>
+                `).join('');
 
-            selectEl.innerHTML = classes.map(c => `
-                <option value="${c.id}">${c.name}</option>
-            `).join('');
+                const optionsHtml = classes.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+                
+                selectEl.innerHTML = optionsHtml;
+                if (modalSelect) modalSelect.innerHTML = optionsHtml;
+            } catch(e) {
+                console.error("Error loading classes", e);
+            }
         }
 
         $('#btn-create-class')?.addEventListener('click', async () => {

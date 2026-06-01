@@ -114,7 +114,7 @@ export default async function AssignmentsView() {
                 if (selectEl && classes.length > 0) {
                     selectEl.innerHTML = '<option value="">-- Select a Class --</option>';
                     classes.forEach(c => {
-                        selectEl.innerHTML += \`<option value="\${c.id}">\${c.name}</option>\`;
+                        selectEl.innerHTML += `<option value="${c.id}">${c.name}</option>`;
                     });
                 } else if (selectEl) {
                     selectEl.innerHTML = '<option value="">No classes found</option>';
@@ -133,17 +133,17 @@ export default async function AssignmentsView() {
                         return;
                     }
                     
-                    listEl.innerHTML = assignments.map(a => \`
+                    listEl.innerHTML = assignments.map(a => `
                         <div class="card bg-surface" style="padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; border: 1px solid rgba(255,255,255,0.1);">
                             <div style="display: flex; justify-content: space-between;">
-                                <strong style="color: #FFF;">\${a.title}</strong>
-                                <span style="font-size: 11px; color: var(--color-text-muted);">\${new Date(a.createdAt).toLocaleDateString()}</span>
+                                <strong style="color: #FFF;">${a.title}</strong>
+                                <span style="font-size: 11px; color: var(--color-text-muted);">${new Date(a.createdAt).toLocaleDateString()}</span>
                             </div>
-                            <div style="font-size: 12px; color: var(--color-text-muted);">Class ID: \${a.classId}</div>
-                            \${a.fileName ? \`<a href="\${a.fileBase64}" download="\${a.fileName}" style="font-size: 12px; color: var(--neon-cyan); text-decoration: none;"><i class="fas fa-paperclip"></i> \${a.fileName}</a>\` : ''}
-                            <button class="btn btn-sm btn-outline mt-2 view-subs-btn" data-id="\${a.id}" data-title="\${a.title}">View Submissions</button>
+                            <div style="font-size: 12px; color: var(--color-text-muted);">Class ID: ${a.classId}</div>
+                            ${a.fileName ? `<a href="${a.fileBase64}" download="${a.fileName}" style="font-size: 12px; color: var(--neon-cyan); text-decoration: none;"><i class="fas fa-paperclip"></i> ${a.fileName}</a>` : ''}
+                            <button class="btn btn-sm btn-outline mt-2 view-subs-btn" data-id="${a.id}" data-title="${a.title}">View Submissions</button>
                         </div>
-                    \`).join('');
+                    `).join('');
 
                     // Bind View Submission buttons
                     document.querySelectorAll('.view-subs-btn').forEach(btn => {
@@ -158,15 +158,15 @@ export default async function AssignmentsView() {
                                 if (subs.length === 0) {
                                     $('#submissions-list').innerHTML = 'No submissions yet.';
                                 } else {
-                                    $('#submissions-list').innerHTML = subs.map(sub => \`
+                                    $('#submissions-list').innerHTML = subs.map(sub => `
                                         <div style="padding: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center;">
                                             <div>
-                                                <div style="font-weight: 600; color: #FFF;">\${sub.studentName}</div>
-                                                <div style="font-size: 11px; color: var(--color-text-muted);">\${new Date(sub.submittedAt).toLocaleString()}</div>
+                                                <div style="font-weight: 600; color: #FFF;">${sub.studentName}</div>
+                                                <div style="font-size: 11px; color: var(--color-text-muted);">${new Date(sub.submittedAt).toLocaleString()}</div>
                                             </div>
-                                            <a href="\${sub.fileBase64}" download="\${sub.fileName}" class="btn btn-sm btn-accent">Download</a>
+                                            <a href="${sub.fileBase64}" download="${sub.fileName}" class="btn btn-sm btn-accent">Download</a>
                                         </div>
-                                    \`).join('');
+                                    `).join('');
                                 }
                             } catch(err) {
                                 $('#submissions-list').innerHTML = '<div class="text-danger">Failed to load submissions.</div>';
@@ -248,29 +248,29 @@ export default async function AssignmentsView() {
                         return;
                     }
 
-                    listEl.innerHTML = assignments.map(a => \`
+                    listEl.innerHTML = assignments.map(a => `
                         <div class="card bg-surface" style="padding: 1.5rem; display: flex; flex-direction: column; gap: 0.8rem; border: 1px solid rgba(0,240,255,0.1);">
                             <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                                 <div>
-                                    <h3 style="margin:0; color: #FFF;">\${a.title}</h3>
-                                    <div style="font-size: 12px; color: var(--color-text-muted); margin-top: 4px;">Posted: \${new Date(a.createdAt).toLocaleDateString()}</div>
+                                    <h3 style="margin:0; color: #FFF;">${a.title}</h3>
+                                    <div style="font-size: 12px; color: var(--color-text-muted); margin-top: 4px;">Posted: ${new Date(a.createdAt).toLocaleDateString()}</div>
                                 </div>
                             </div>
-                            <p style="color: var(--color-text-muted); font-size: 14px; margin:0;">\${a.description || 'No additional instructions.'}</p>
+                            <p style="color: var(--color-text-muted); font-size: 14px; margin:0;">${a.description || 'No additional instructions.'}</p>
                             
-                            \${a.fileName ? \`
+                            ${a.fileName ? `
                                 <div style="margin-top: 5px;">
-                                    <a href="\${a.fileBase64}" download="\${a.fileName}" class="btn btn-sm btn-outline" style="border-style: dashed; color: var(--neon-cyan);">
-                                        <i class="fas fa-download"></i> Download Attached File (\${a.fileName})
+                                    <a href="${a.fileBase64}" download="${a.fileName}" class="btn btn-sm btn-outline" style="border-style: dashed; color: var(--neon-cyan);">
+                                        <i class="fas fa-download"></i> Download Attached File (${a.fileName})
                                     </a>
                                 </div>
-                            \` : ''}
+                            ` : ''}
                             
                             <div style="margin-top: 10px;">
-                                <button class="btn btn-sm btn-accent open-submit-modal" data-id="\${a.id}" data-title="\${a.title}">Upload Submission</button>
+                                <button class="btn btn-sm btn-accent open-submit-modal" data-id="${a.id}" data-title="${a.title}">Upload Submission</button>
                             </div>
                         </div>
-                    \`).join('');
+                    `).join('');
 
                     document.querySelectorAll('.open-submit-modal').forEach(btn => {
                         btn.addEventListener('click', (e) => {
