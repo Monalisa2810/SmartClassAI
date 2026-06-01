@@ -1,0 +1,20 @@
+# Environment Variables
+.env
+.env.local
+
+# Node Modules
+node_modules/
+
+# Build Files
+dist/
+build/
+
+# Logs
+*.log
+
+# VS Code
+.vscode/
+
+# OS Files
+.DS_Store
+Thumbs.db
