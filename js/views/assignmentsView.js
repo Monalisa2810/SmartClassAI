@@ -39,12 +39,9 @@ export default async function AssignmentsView() {
                 </div>
                 <div class="form-group mt-2">
                     <label class="form-label"><i class="fas fa-users"></i> Select Class</label>
-                    <div style="position: relative;">
-                        <select id="assign-class-select" class="form-input w-full" style="appearance: none; cursor: pointer;">
-                            <option value="">Loading classes...</option>
-                        </select>
-                        <i class="fas fa-chevron-down" style="position: absolute; right: 15px; top: 15px; color: var(--neon-cyan); pointer-events: none;"></i>
-                    </div>
+                    <select id="assign-class-select" class="form-input w-full" size="4">
+                        <option value="" disabled>Loading classes...</option>
+                    </select>
                 </div>
                 <div class="form-group mt-2">
                     <label class="form-label"><i class="fas fa-paperclip"></i> Attach File (Max 2MB)</label>

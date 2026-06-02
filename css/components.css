@@ -353,6 +353,39 @@
     background: rgba(0, 240, 255, 0.05);
 }
 
+select.form-input {
+    cursor: pointer;
+}
+
+select.form-input option {
+    background-color: var(--bg-surface, #1e1e28);
+    color: #ffffff;
+}
+
+select.form-input[size] {
+    padding: 0;
+    height: auto;
+    overflow-y: auto;
+}
+
+select.form-input[size] option {
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.2s;
+}
+
+select.form-input[size] option:hover {
+    background: rgba(0, 240, 255, 0.1);
+    color: var(--neon-cyan);
+}
+
+select.form-input[size] option:checked {
+    background: rgba(0, 240, 255, 0.2);
+    color: var(--neon-cyan);
+    font-weight: 600;
+    border-left: 3px solid var(--neon-cyan);
+}
+
 /* ---- Progress bar ---- */
 .progress-bar {
     height: 8px;

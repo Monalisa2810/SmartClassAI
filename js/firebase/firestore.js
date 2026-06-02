@@ -87,6 +87,10 @@ export async function getClass(classId) {
     return snap.exists() ? { id: snap.id, ...snap.data() } : null;
 }
 
+export async function deleteClass(classId) {
+    await deleteDoc(doc(db, COLLECTIONS.CLASSES, classId));
+}
+
 // Enrollments
 export async function createEnrollment(data) {
     // data: { classId, className, studentEmail, teacherId, status: 'pending' }

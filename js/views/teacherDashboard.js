@@ -76,8 +76,8 @@ export default async function TeacherDashboard() {
                 <h2>Invite Student</h2>
             </div>
             <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                <select id="invite-class-select" class="form-input" style="width: auto; min-width: 200px;">
-                    <option value="">Select a class...</option>
+                <select id="invite-class-select" class="form-input" style="width: auto; min-width: 200px;" size="4">
+                    <option value="" disabled>Select a class...</option>
                 </select>
                 <input type="email" id="invite-student-email" class="form-input" placeholder="student@vitstudent.ac.in" style="flex: 1; min-width: 250px;">
                 <button class="btn btn-primary" id="btn-invite-student">Send Invite</button>
@@ -293,8 +293,8 @@ export default async function TeacherDashboard() {
             <div class="card" style="width: 100%; max-width: 400px; padding: 2rem; border: 1px solid var(--neon-cyan); box-shadow: 0 0 30px rgba(0,240,255,0.2);">
                 <h3 id="class-selector-title" style="margin-bottom: 1rem; color: var(--neon-cyan);">Select Class</h3>
                 <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Choose which class you are starting this session for.</p>
-                <select id="modal-class-select" class="form-input" style="width: 100%; margin-bottom: 2rem;">
-                    <option value="">Select a class...</option>
+                <select id="modal-class-select" class="form-input" style="width: 100%; margin-bottom: 2rem;" size="4">
+                    <option value="" disabled>Select a class...</option>
                 </select>
                 <div style="display: flex; gap: 1rem; justify-content: flex-end;">
                     <button id="btn-cancel-session" class="btn btn-outline">Cancel</button>
@@ -362,13 +362,13 @@ export default async function TeacherDashboard() {
         }
 
         // Class Management Logic
-        const { getTeacherClasses, createClass, createEnrollment, createVideoSession, endVideoSession } = await import('../firebase/firestore.js');
-        const { showToast, $ } = await import('../utils.js');
+        const { getTeacherClasses, createClass, createEnrollment, createVideoSession, endVideoSession, deleteClass } = await import('../firebase/firestore.js');
+        const { showToast, $, $$ } = await import('../utils.js');
         
         let activeVideoSessionId = null;
 
         async function loadClasses() {
-            const listEl = $('#class-list');
+            const listEl = $('#teacher-classes-list');
             const selectEl = $('#invite-class-select');
             const modalSelect = $('#modal-class-select');
             if (!listEl || !selectEl) return;
@@ -377,11 +377,31 @@ export default async function TeacherDashboard() {
                 const classes = await getTeacherClasses(user.uid);
                 
                 listEl.innerHTML = classes.map(c => `
-                    <div class="card bg-surface" style="padding: 1rem; border: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between;">
-                        <div>${c.name}</div>
-                        <div style="font-size: 12px; color: var(--color-text-muted);">ID: ${c.id}</div>
+                    <div class="card bg-surface" style="padding: 1rem; border: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div>${c.name}</div>
+                            <div style="font-size: 12px; color: var(--color-text-muted);">ID: ${c.id}</div>
+                        </div>
+                        <button class="btn btn-sm btn-outline btn-delete-class" data-id="${c.id}" style="color: var(--neon-magenta); border-color: var(--neon-magenta);" title="Delete Class">
+                            <i class="fas fa-trash"></i>
+                        </button>
                     </div>
                 `).join('');
+
+                $$('.btn-delete-class').forEach(btn => {
+                    btn.addEventListener('click', async (e) => {
+                        if (!confirm('Are you sure you want to delete this class?')) return;
+                        const classId = e.currentTarget.dataset.id;
+                        try {
+                            await deleteClass(classId);
+                            showToast("success", "Success", "Class deleted successfully.");
+                            loadClasses();
+                        } catch(err) {
+                            console.error(err);
+                            showToast("error", "Error", "Failed to delete class.");
+                        }
+                    });
+                });
 
                 const optionsHtml = classes.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
                 

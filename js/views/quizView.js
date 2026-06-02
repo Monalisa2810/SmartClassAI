@@ -108,8 +108,8 @@ export default async function QuizView() {
             <div class="card" style="width: 100%; max-width: 400px; padding: 2rem; border: 1px solid var(--neon-cyan); box-shadow: 0 0 30px rgba(0,240,255,0.2);">
                 <h3 style="margin-bottom: 1rem; color: var(--neon-cyan);">Assign to Class</h3>
                 <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">Select which class should receive this live quiz.</p>
-                <select id="quiz-class-select" class="form-input" style="width: 100%; margin-bottom: 2rem;">
-                    <option value="">Select a class...</option>
+                <select id="quiz-class-select" class="form-input" style="width: 100%; margin-bottom: 2rem;" size="4">
+                    <option value="" disabled>Select a class...</option>
                 </select>
                 <div style="display: flex; gap: 1rem; justify-content: flex-end;">
                     <button id="btn-cancel-quiz-live" class="btn btn-outline">Cancel</button>
