@@ -68,7 +68,7 @@ function renderLayout(user) {
 
         $('#logout-btn')?.addEventListener('click', async () => {
             await logout();
-            window.location.href = 'login.html';
+            window.location.href = 'index.html';
         });
         $('#demo-toggle')?.addEventListener('change', (e) => {
             window.appState.isDemoMode = e.target.checked;
